@@ -57,3 +57,22 @@ test("a drawing that is not a maze is refused", () => {
   assert.throws(() => parseMaze(["####", "#RR#", "####"]), /one robot/);
   assert.throws(() => parseMaze(["###", "#R#", "###"]), /no bolts/);
 });
+
+test("the maze holds four different glitches, far from the robot and from each other, and four batteries", () => {
+  assert.deepEqual(MAZE.glitches.map(({ kind }) => kind).sort(), ["blocker", "drifter", "guard", "tracker"]);
+  assert.equal(new Set(MAZE.batteries).size, 4);
+  const starts = MAZE.glitches.map(({ start }) => start);
+  for (const start of starts) {
+    assert.ok(MAZE.distance(start, MAZE.start) >= 10, `glitch at ${start.col},${start.row}`);
+    for (const other of starts) if (other !== start) assert.ok(MAZE.distance(start, other) >= 10);
+  }
+});
+
+test("the distance between two tiles is the number of steps through the corridors", () => {
+  const maze = parseMaze(["#####", "#R..#", "#.#.#", "#.#.#", "###.#", "#.###", "#####"]);
+  const at = (col: number, row: number): Tile => ({ col, row });
+  assert.equal(maze.distance(at(1, 1), at(1, 1)), 0);
+  assert.equal(maze.distance(at(1, 3), at(3, 3)), 6);
+  assert.equal(maze.distance(at(3, 3), at(1, 3)), 6);
+  assert.equal(maze.distance(at(1, 1), at(1, 5)), Infinity);
+});
