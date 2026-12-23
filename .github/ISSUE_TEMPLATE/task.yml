@@ -1,0 +1,39 @@
+name: Task
+description: One PR-sized piece of work for Bolts & Glitches
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should be true when this is done, in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: done_when
+    attributes:
+      label: Done when
+      description: How a person checks it. Include manual checks only Juan can run.
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Risk tier
+      options:
+        - green (do and open a PR)
+        - amber (one-screen plan first)
+        - red (Juan approves every step)
+    validations:
+      required: true
+  - type: dropdown
+    id: test_level
+    attributes:
+      label: Test level
+      description: The level that must pass before the PR. Higher levels stay required wherever they are today.
+      options:
+        - quick (build and unit tests)
+        - targeted (quick plus the suites covering the changed area)
+        - full (the complete standalone set)
+        - none (docs only)
+    validations:
+      required: true

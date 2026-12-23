@@ -1,0 +1,50 @@
+# Copy of JPGAIFactory projects/bolts-and-glitches.yaml; change both together (D-030).
+# Project profile: Bolts & Glitches. Onboarded 23 Dec 2026 (skills/onboard-project.md).
+name: Bolts & Glitches
+repo: jpgquant/bolts-and-glitches
+purpose: Browser maze game for iPhone and Mac in which a small robot collects bolts while four glitches chase it
+stack:
+  language: TypeScript, HTML canvas, no game engine
+  package: npm; TypeScript, Node types and Playwright to build and test only, nothing inside the game
+  targets: Safari on iPhone, Safari and Chrome on Mac
+  hosting: GitHub Pages at bolts.jpgaifactory.com; test version at /test
+  scripts: scripts/build.mjs builds the page; scripts/publish-site.sh assembles the website
+instruction_files: [AGENTS.md, CLAUDE.md, docs/FactoryRules.md, docs/ClaudeInstructions.md]
+vision: docs/ProjectVision.md
+roadmap: docs/Roadmap.md
+status: STATUS.md
+build: npm run build
+test_levels:
+  quick: npm test
+  browser: npm run browser-check (Chromium and WebKit, in the Playwright container)
+test_gate:
+  docs_only: CI checks
+  code: CI types, quick tests, build and browser checks
+  screen: the same plus a screenshot in the PR
+ci:
+  per_pr: checks (repo checks), game (build-and-test)
+  budget: free on a public repository
+merge_mode: trusted
+# Read by tools/merge_check.py from the base branch; the product repo keeps a copy in docs/profile.yaml.
+required_checks: [checks, build-and-test]
+docs_only_checks: [checks]   # game.yml skips these paths, so build-and-test may be absent only then
+docs_only_paths: ["*.md", "docs/*", "reviews/*"]
+role: senior web game developer (TypeScript, HTML canvas) and test engineer
+models:
+  project_chat: Claude Opus, medium effort (Coordinator)
+  threads: Claude Opus, medium effort (Threads)
+  high_effort: triage of the outside review, hard debugging, red-tier rules (Claude tells Juan first, D-019)
+docs_site: no
+claude_project: Bolts & Glitches
+skills: factory copies (plan-request, metrics-block, stage-review, ci-on-a-budget, diagrams, test-driven-development, systematic-debugging, verification-before-completion); domain browser-game-testing
+gate_reviews: one ChatGPT review in S2 (S2.3, D-028); S1 waived (Juan, 23 Dec 2026)
+red_tier_paths:   # what can put a version online
+  - ".github/workflows/*"
+  - "scripts/*publish*"
+manual_gate_paths: []
+amber_paths:   # outside code comes in here
+  - "package.json"
+  - "package-lock.json"
+red_rules: [every run of the publish workflow, the address record for bolts.jpgaifactory.com]   # no file of their own
+manual_gates: [S1.6 Juan plays the test version, S2.2 speed check on his iPhone, S2.5 one full game on each device]
+forbidden: [tracking or sending player data, ads, names or art or sounds or mazes copied from another game, personal details in this public repository]

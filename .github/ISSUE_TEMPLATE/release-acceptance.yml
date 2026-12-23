@@ -1,0 +1,71 @@
+# Copied into a product repo as .github/ISSUE_TEMPLATE/release-acceptance.yml at onboarding (D-035).
+name: Release acceptance
+description: Juan accepts a release for the Goal 1 success test (D-026). Only Juan closes this issue.
+title: "Release acceptance: <tag>"
+labels: ["release-acceptance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A release stays a draft until its outside review is triaged; Claude opens this issue once it is published.
+        Juan ticks the boxes and closes it as completed. The weekly report keeps the product pending until then,
+        and while anything is missing: tag on the tested commit, every box, review link, first use, extra work.
+        Keep the headings as they are; the report reads them.
+  - type: input
+    id: tag
+    attributes:
+      label: Release tag
+      description: The GitHub release being accepted, exactly as tagged (for example v1.0.0).
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Tested commit
+      description: The full 40-character commit the release was built and tested from. The tag must point to it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Vision acceptance list
+      description: Copy every item from the vision's acceptance list and tick each one, with a link to its evidence.
+    validations:
+      required: true
+  - type: input
+    id: review
+    attributes:
+      label: Independent review
+      description: Link to the stage review's triage, or to the recorded waiver.
+    validations:
+      required: true
+  - type: textarea
+    id: first_use
+    attributes:
+      label: First use on Juan's own data
+      description: Date, what Juan ran it on, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: extra_work
+    attributes:
+      label: Extra work by Juan
+      description: Claude asks Juan once, before he closes this issue, "Did you do any extra work?", and writes his answer and its date here. Each yes gets a `Step-in` issue first.
+    validations:
+      required: true
+  - type: textarea
+    id: step_ins
+    attributes:
+      label: Step-ins
+      description: Links to every `juan-stepped-in` issue so far; mark any that was a factory fix with the `factory-fix` label.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Juan confirms
+      options:
+        - label: Every item on the vision's acceptance list is ticked above.
+          required: true
+        - label: I used this release myself on my own data, as written above.
+          required: true
+        - label: The review is done, or its waiver is recorded.
+          required: true
