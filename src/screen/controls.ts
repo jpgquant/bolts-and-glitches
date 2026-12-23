@@ -6,9 +6,9 @@ const ARROWS: Readonly<Record<string, Direction>> = {
   ArrowUp: "up", ArrowRight: "right", ArrowDown: "down", ArrowLeft: "left",
 };
 
-export type Orders = { steer: (direction: Direction) => void; togglePause: () => void; leave: () => void };
+export type Orders = { steer: (direction: Direction) => void; togglePause: () => void; toggleMute: () => void; leave: () => void };
 
-export function listen({ steer, togglePause, leave }: Orders): void {
+export function listen({ steer, togglePause, toggleMute, leave }: Orders): void {
   addEventListener("keydown", (event) => {
     // With one of these keys held, the browser has its own use for the arrows.
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -18,6 +18,8 @@ export function listen({ steer, togglePause, leave }: Orders): void {
       steer(direction);
     } else if (!event.repeat && (event.key === "Escape" || event.key.toLowerCase() === "p")) {
       togglePause();
+    } else if (!event.repeat && event.key.toLowerCase() === "m") {
+      toggleMute();
     }
   });
 

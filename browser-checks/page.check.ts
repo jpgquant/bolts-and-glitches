@@ -2,6 +2,7 @@
 // The page's clock is moved by hand, so every run plays the same. SCREENSHOTS=<folder> saves a picture of each screen.
 import assert from "node:assert/strict";
 import { after, before, test } from "node:test";
+import { setTimeout as sleep } from "node:timers/promises";
 import { chromium, devices, webkit, type Page } from "playwright";
 import { serve } from "./serve.ts";
 
@@ -51,7 +52,7 @@ const wait = (page: Page, ms: number): Promise<void> => page.clock.runFor(ms);
 /** Opens the page, plays, and then checks that it had no errors, asked no other site and fits its window. */
 async function open(
   engine: typeof chromium, name: string, size: keyof typeof VIEWS,
-  play: (view: View) => Promise<void>, change?: (page: Page) => Promise<void>,
+  play: (view: View) => Promise<void>, change?: (page: Page) => Promise<unknown>,
 ): Promise<void> {
   const browser = await engine.launch();
   try {
@@ -83,10 +84,50 @@ async function open(
   }
 }
 
+/** Lets the glitches end the game. */
+async function gameOver(page: Page): Promise<void> {
+  // Between two games the hidden panel still holds the words of the last one.
+  const panel = page.locator("#panel");
+  for (let second = 0; second < 540 && (await panel.isHidden()); second++) await wait(page, 1000);
+  assert.equal(await words(page, "#title"), "Game over");
+}
+
+/** One life instead of three, so a game that only has to end ends sooner. */
+const oneLife = (page: Page): Promise<unknown> => page.route("**/rules/game.js", async (route) => {
+  const answer = await route.fetch();
+  const body = (await answer.text()).replace("LIVES = 3", "LIVES = 1");
+  assert.ok(body.includes("LIVES = 1"), "the lives could not be changed");
+  await route.fulfill({ response: answer, body });
+});
+
+type Heard = { speakers: AudioContext[]; tones: number };
+
+/** Counts the tones the page starts; they still go through the browser's own sound code. */
+const listenIn = (page: Page): Promise<unknown> => page.addInitScript(() => {
+  const heard: Heard = { speakers: [], tones: 0 };
+  Object.assign(window, { heard });
+  window.AudioContext = class extends AudioContext {
+    constructor() { super(); heard.speakers.push(this); }
+  };
+  const start = OscillatorNode.prototype.start;
+  OscillatorNode.prototype.start = function (when) { heard.tones++; start.call(this, when); };
+});
+
+const tones = (page: Page): Promise<number> =>
+  page.evaluate(() => (window as unknown as { heard: Heard }).heard.tones);
+
+/** The browser wakes its sound in real time, not on the page's clock. */
+async function speakerRuns(page: Page): Promise<void> {
+  const state = (): Promise<string | undefined> =>
+    page.evaluate(() => (window as unknown as { heard: Heard }).heard.speakers.at(-1)?.state);
+  for (let tries = 0; tries < 100 && (await state()) !== "running"; tries++) await sleep(50);
+  assert.equal(await state(), "running", "the browser gives no sound");
+}
+
 async function fits(page: Page): Promise<void> {
   const outside = await page.evaluate(() => {
     const { scrollWidth, scrollHeight } = document.documentElement;
-    const shown = [...document.querySelectorAll("header, #maze, #panel, #go, #pause")]
+    const shown = [...document.querySelectorAll("header, #maze, #panel, #go, #mute, #pause")]
       .map((element) => ({ id: element.id || element.tagName, box: element.getBoundingClientRect() }))
       .filter(({ box }) => box.width > 0);
     const out = shown.filter(({ box }) =>
@@ -199,6 +240,96 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
       })));
   }
 
+  for (const size of ["desktop", "iPhone"] as const) {
+    test(`${name}, ${size}: the best score is still there after a reload`, () =>
+      open(engine, name, size, async ({ page, steer, picture }) => {
+        assert.equal(await words(page, "#best"), "", "nothing to show before the first game");
+        await page.locator("#go").click();
+        await steer("down");
+        await wait(page, 500);
+        // Left in the middle of the game.
+        await page.reload({ waitUntil: "networkidle" });
+        assert.equal(await words(page, "#best"), "Best score: 20");
+        await fits(page);
+        await picture("8-best-score");
+        await page.locator("#go").click();
+        await steer("up");
+        await gameOver(page);
+        assert.equal(await words(page, "#score"), "0");
+        assert.equal(await words(page, "#best"), "Best score: 20", "a worse game changes nothing");
+        await page.locator("#go").click();
+        await steer("down");
+        await wait(page, 500);
+        await steer("right");
+        await gameOver(page);
+        assert.ok(Number(await words(page, "#score")) > 20);
+        assert.equal(await words(page, "#best"), "New best score!");
+      }, oneLife));
+
+    test(`${name}, ${size}: mute silences the game and stays as set`, () =>
+      open(engine, name, size, async ({ page, steer, picture }) => {
+        const mute = page.locator("#mute");
+        const pressed = (): Promise<string | null> => mute.getAttribute("aria-pressed");
+        const down = async (): Promise<void> => {
+          await steer("down");
+          await wait(page, 500);
+          assert.equal(await words(page, "#score"), "20");
+        };
+        assert.equal(await pressed(), "false");
+        await page.locator("#go").click();
+        await speakerRuns(page);
+        await down();
+        const heard = await tones(page);
+        assert.ok(heard > 0, "two bolts made no sound");
+        await mute.click();
+        assert.equal(await pressed(), "true");
+        await steer("right");
+        await wait(page, 500);
+        assert.equal(await words(page, "#score"), "40");
+        assert.equal(await tones(page), heard, "a sound while muted");
+        await picture("9-muted");
+
+        await page.reload({ waitUntil: "networkidle" });
+        assert.equal(await pressed(), "true", "mute was forgotten");
+        await page.locator("#go").click();
+        await down();
+        assert.equal(await tones(page), 0, "a sound while muted, after a reload");
+        await page.keyboard.press("m");
+        assert.equal(await pressed(), "false");
+        await speakerRuns(page);
+        await steer("right");
+        await wait(page, 500);
+        assert.ok(await tones(page) > 0, "no sound after mute was turned off");
+        await page.reload({ waitUntil: "networkidle" });
+        assert.equal(await pressed(), "false");
+      }, listenIn));
+  }
+
+  for (const [what, refuse] of Object.entries({
+    "will not hand over its storage": () => {
+      Object.defineProperty(window, "localStorage", { get() { throw new DOMException("refused", "SecurityError"); } });
+    },
+    "will not save": () => {
+      Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); };
+    },
+    "has no sound": () => { Reflect.deleteProperty(window, "AudioContext"); },
+  })) {
+    test(`${name}: the game runs in a browser that ${what}`, () =>
+      open(engine, name, "iPhone", async ({ page, steer }) => {
+        await page.locator("#mute").click();
+        await page.locator("#mute").click();
+        await page.locator("#go").click();
+        await steer("down");
+        await gameOver(page);
+        assert.equal(await words(page, "#best"), "New best score!");
+        const best = await words(page, "#score");
+        await page.locator("#go").click();
+        await steer("up");
+        await gameOver(page);
+        assert.equal(await words(page, "#best"), `Best score: ${best}`, "it is kept until the page closes");
+      }, async (page) => { await page.addInitScript(refuse); await oneLife(page); }));
+  }
+
   test(`${name}, desktop: the keyboard alone starts, pauses and goes on`, () =>
     open(engine, name, "desktop", async ({ page }) => {
       await page.keyboard.press("Enter");
@@ -212,11 +343,19 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
     }));
 
   test(`${name}: everything fits on an iPhone on its side`, () =>
-    open(engine, name, "iPhone on its side", async ({ page, picture }) => {
+    open(engine, name, "iPhone on its side", async ({ page, steer, picture }) => {
       await fits(page);
       await picture("7-start");
       await page.locator("#go").click();
-      await wait(page, 100);
+      await steer("down");
+      await wait(page, 500);
       await fits(page);
+      // The panel is at its tallest with a best score in it.
+      await page.reload({ waitUntil: "networkidle" });
+      assert.equal(await words(page, "#best"), "Best score: 20");
+      await fits(page);
+      const [header, panel] = [await page.locator("header").boundingBox(), await page.locator("#panel").boundingBox()];
+      assert.ok(header && panel && panel.y >= header.y + header.height, "the panel covers the buttons");
+      await picture("10-best-score");
     }));
 }
