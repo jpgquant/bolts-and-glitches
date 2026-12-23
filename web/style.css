@@ -57,6 +57,17 @@ button:focus-visible { outline: 3px solid #4fd8eb; outline-offset: 2px; }
   font-weight: 600;
 }
 #status:empty { background: none; }
+/* In the corner that the maze leaves free, so the maze is as large as without it. */
+#speed {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.5rem;
+  margin: 0;
+  color: #a9b4c0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 #panel {
   z-index: 2;
   width: min(20rem, 100% - 2rem);

@@ -4,6 +4,7 @@ import { listen } from "./screen/controls.ts";
 import { painter } from "./screen/draw.ts";
 import { canPause, go, newSession, pause, steer, tick, type Session } from "./screen/session.ts";
 import { newSpeaker, soundOf } from "./screen/sound.ts";
+import { newSpeedometer } from "./screen/speed.ts";
 import { newStore, readBest, saveBest } from "./screen/store.ts";
 
 function find<T extends Element>(selector: string, kind: new () => T): T {
@@ -26,11 +27,15 @@ const page = {
   go: find("#go", HTMLButtonElement),
   pause: find("#pause", HTMLButtonElement),
   mute: find("#mute", HTMLButtonElement),
+  speed: find("#speed", HTMLElement),
 };
 const newSeed = (): number => Math.floor(Math.random() * 2 ** 32);
 const paint = painter(page.canvas, MAZE, matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-const store = newStore(() => localStorage, new URL(".", location.href).pathname);
+const place = new URL(".", location.href).pathname;
+const store = newStore(() => localStorage, place);
+/** Only the test version shows how fast it draws; the released game does not. */
+const speedometer = place.endsWith("/test/") ? newSpeedometer() : null;
 let muted = store.read("muted") === "yes";
 const speaker = newSpeaker(muted);
 
@@ -130,6 +135,10 @@ page.go.addEventListener("click", goOn);
 page.pause.addEventListener("click", () => show(pause(session)));
 page.mute.addEventListener("click", toggleMute);
 
+function showSpeed(rate: number | null): void {
+  write(page.speed, rate === null ? "Measuring speed" : `${rate} frames a second`);
+}
+
 let density = 0;
 function fit(): void {
   density = devicePixelRatio;
@@ -142,6 +151,7 @@ function frame(now: number): void {
   const passed = last === null ? 0 : now - last;
   last = now;
   if (!session.paused) time += passed;
+  if (speedometer && canPause(session)) showSpeed(speedometer.frame(passed));
   show(tick(session, passed));
   // The window can move to a screen with other pixels without changing its size.
   if (density !== devicePixelRatio) fit();
@@ -150,6 +160,10 @@ function frame(now: number): void {
 }
 
 showMute();
+if (speedometer) {
+  showSpeed(null);
+  page.speed.hidden = false;
+}
 show(session);
 new ResizeObserver(fit).observe(page.stage);
 requestAnimationFrame(frame);

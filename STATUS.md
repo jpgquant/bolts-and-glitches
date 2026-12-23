@@ -8,11 +8,11 @@ On track: setup is done and the 7 days started on 23 December 2026.
 
 ## Phase
 
-S1, a game Juan can play ([#4](https://github.com/jpgquant/bolts-and-glitches/issues/4)). The game can be played in a browser, with swipes or arrow keys, pause, sounds and a mute button. It keeps the best score on the device. It is not online.
+S1, a game Juan can play ([#4](https://github.com/jpgquant/bolts-and-glitches/issues/4)). The game can be played in a browser, with swipes or arrow keys, pause, sounds and a mute button. It keeps the best score on the device. The test version also shows how many frames a second it draws. No release is online.
 
 ## Priorities
 
-- S1.5, a test version online ([#9](https://github.com/jpgquant/bolts-and-glitches/issues/9)).
+- S1.5, a test version online ([#9](https://github.com/jpgquant/bolts-and-glitches/issues/9)). Juan said yes on 23 December to one test version at [bolts.jpgaifactory.com/test](https://bolts.jpgaifactory.com/test).
 - Then S1.6, Juan plays the test version ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)).
 
 ## Milestones
@@ -36,8 +36,9 @@ None.
 
 ## Decisions needing Juan
 
-- Yes to each version put online (red). The first is the test version, S1.5.
+- S1.6: play the test version on the iPhone and the Mac, and accept S1 or not.
+- Yes to each later version put online (red). The yes of 23 December covers one test version only.
 
 ## Next action
 
-Juan says yes or no to putting the test version online (S1.5). After a yes, Claude adds the frame rate to the page and publishes it, in a new thread.
+Claude publishes the version with the frame rate at `/test` (S1.5) as soon as its pull request has merged, and closes #9 once it is online. Then Juan plays it (S1.6).
