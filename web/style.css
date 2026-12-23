@@ -1,11 +1,68 @@
 :root { color-scheme: dark; }
+* { box-sizing: border-box; }
+/* The page never scrolls or zooms: every swipe steers the robot. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
 body {
   margin: 0;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex;
+  flex-direction: column;
   background: #12161c;
   color: #f2f4f7;
-  font-family: system-ui, sans-serif;
+  font: 1rem/1.4 system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+header {
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0.25rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+header p { margin: 0; color: #a9b4c0; }
+header b { color: #f2f4f7; font-variant-numeric: tabular-nums; }
+button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #5f7285;
+  border-radius: 0.5rem;
+  background: #222b35;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled { visibility: hidden; }
+button:focus-visible { outline: 3px solid #4fd8eb; outline-offset: 2px; }
+#stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
+#stage > * { grid-area: 1 / 1; }
+#maze { position: absolute; inset: 0; margin: auto; }
+#status {
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: #12161ce6;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+#status:empty { background: none; }
+#panel {
+  z-index: 2;
+  width: min(20rem, 100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid #5f7285;
+  border-radius: 0.75rem;
+  background: #12161cf2;
   text-align: center;
 }
+#panel h1 { margin: 0; font-size: 1.5rem; }
+#panel p { margin: 0.5rem 0 1rem; }
+#go { width: 100%; border-color: #58d68d; background: #58d68d; color: #12161c; }
