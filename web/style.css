@@ -39,6 +39,9 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
+#mute { width: 2.75rem; padding: 0; display: grid; place-items: center; }
+#mute svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#mute[aria-pressed="true"] .loud, #mute[aria-pressed="false"] .silent { display: none; }
 button:disabled { visibility: hidden; }
 button:focus-visible { outline: 3px solid #4fd8eb; outline-offset: 2px; }
 #stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; }
@@ -65,4 +68,6 @@ button:focus-visible { outline: 3px solid #4fd8eb; outline-offset: 2px; }
 }
 #panel h1 { margin: 0; font-size: 1.5rem; }
 #panel p { margin: 0.5rem 0 1rem; }
+#panel #best { color: #d9b25f; font-weight: 600; }
+#best:empty { display: none; }
 #go { width: 100%; border-color: #58d68d; background: #58d68d; color: #12161c; }

@@ -14,6 +14,13 @@
     <p>Score <b id="score">0</b></p>
     <p>Level <b id="level">1</b></p>
     <p>Lives <b id="lives">3</b></p>
+    <button id="mute" type="button" aria-label="Mute" aria-pressed="false" title="Mute (M)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z"/>
+        <path class="loud" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>
+        <path class="silent" d="M16 9.5l5 5M21 9.5l-5 5"/>
+      </svg>
+    </button>
     <button id="pause" type="button" disabled>Pause</button>
   </header>
   <main id="stage">
@@ -22,6 +29,7 @@
     <section id="panel" aria-labelledby="title" hidden>
       <h1 id="title">Bolts &amp; Glitches</h1>
       <p id="text"></p>
+      <p id="best"></p>
       <button id="go" type="button">Play</button>
     </section>
     <noscript><p>This game needs JavaScript.</p></noscript>
