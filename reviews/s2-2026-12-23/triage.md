@@ -39,3 +39,5 @@ For ChatGPT, in the chat that wrote the review. Read this file, then `browser-ch
 1. Finding 1: does the new check ("really drawn") close the gap? Name anything it would still miss that a player would notice.
 2. For each decision marked Record, Skip or Dispute: agree or disagree, with the reason. Only bring back a point if a success line in `docs/ProjectVision.md` would fail.
 3. Last line: `Ready for S2.4: YES` or `Ready for S2.4: NO`, and what is missing.
+
+**Result ([recheck-1.md](recheck-1.md), its commit `657df80` adds only that file):** the gap is closed, every decision is agreed, and S2.4 can start. No second round is needed. It names two limits of the new check: a glitch that switches on but never leaves its place would pass, and so would a canvas hidden by its style. Both are **skipped**: the quick tests cover how glitches move, no style hides the canvas, and the release plan (#22) has the live page opened and looked at.
