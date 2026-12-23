@@ -10,9 +10,20 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Bolts &amp; Glitches</h1>
-    <p id="status">Loading</p>
+  <header>
+    <p>Score <b id="score">0</b></p>
+    <p>Level <b id="level">1</b></p>
+    <p>Lives <b id="lives">3</b></p>
+    <button id="pause" type="button" disabled>Pause</button>
+  </header>
+  <main id="stage">
+    <canvas id="maze" role="img" aria-label="The maze"></canvas>
+    <p id="status" role="status"></p>
+    <section id="panel" aria-labelledby="title" hidden>
+      <h1 id="title">Bolts &amp; Glitches</h1>
+      <p id="text"></p>
+      <button id="go" type="button">Play</button>
+    </section>
     <noscript><p>This game needs JavaScript.</p></noscript>
   </main>
   <script type="module" src="main.js"></script>

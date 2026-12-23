@@ -1,6 +1,6 @@
 # Bolts & Glitches
 
-A small robot collects bolts in a factory maze while four glitches chase it. A browser game for iPhone and Mac, with nothing to install and no sign-in. It is being built and cannot be played yet. Vision: [docs/ProjectVision.md](docs/ProjectVision.md). Roadmap: [docs/Roadmap.md](docs/Roadmap.md).
+A small robot collects bolts in a factory maze while four glitches chase it. A browser game for iPhone and Mac, with nothing to install and no sign-in. It is being built: it can be played from a clone of this repository, and no version is online yet. Vision: [docs/ProjectVision.md](docs/ProjectVision.md). Roadmap: [docs/Roadmap.md](docs/Roadmap.md).
 
 It will open at `bolts.jpgaifactory.com`. The game stores the best score on your own device and sends nothing anywhere.
 
@@ -24,7 +24,14 @@ npm test
 npm run build
 ```
 
-`npm test` checks the types and runs the quick tests. `npm run build` writes the page to `dist/`. The browser checks open that page in Chromium and in WebKit, the engine inside Safari. They need the browsers that match the pinned Playwright version, which its container brings:
+`npm test` checks the types and runs the quick tests. `npm run build` writes the page to `dist/`. To play it, serve that folder and open http://localhost:8000:
+
+```sh
+cd ~/Development/bolts-and-glitches
+python3 -m http.server -d dist 8000
+```
+
+The browser checks open the page in Chromium and in WebKit, the engine inside Safari. They need the browsers that match the pinned Playwright version, which its container brings:
 
 ```sh
 cd ~/Development/bolts-and-glitches
