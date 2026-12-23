@@ -42,8 +42,8 @@ Done when: Juan has played a test version on his iPhone and his Mac, and accepts
 
 | Step | What | Day | Status | Who |
 |---|---|---|---|---|
-| S1.1 | Maze, robot, bolts, lives and score as tested rules, without a screen | 1 | ⏭️ | Claude |
-| S1.2 | Four glitches, the battery, faster levels, and the 1,000-game computer test | 2 | ⏳ | Claude |
+| S1.1 | Maze, robot, bolts, lives and score as tested rules, without a screen | 1 | ✅ verified ([#12](https://github.com/jpgquant/bolts-and-glitches/pull/12)) | Claude |
+| S1.2 | Four glitches, the battery, faster levels, and the 1,000-game computer test | 2 | ⏭️ | Claude |
 | S1.3 | The screen: drawing, swipe and arrow keys, pause | 3 | ⏳ | Claude |
 | S1.4 | Sounds, mute and saved best score | 4 | ⏳ | Claude |
 | S1.5 | Put a test version online at `/test` | 4 | ⏳ | Claude, red: Juan approves |
