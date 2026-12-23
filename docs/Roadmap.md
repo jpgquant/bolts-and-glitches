@@ -56,8 +56,8 @@ Done when: every success line in the [vision](ProjectVision.md) is true and Juan
 |---|---|---|---|---|
 | S2.1 | Tune speed and difficulty from Juan's test: he found it about right, so nothing changed | 1 | ✅ verified ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)) | Claude |
 | S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 1 | ✅ verified ([list](ReleaseChecks.md), [#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)) | Claude; Juan's speed answer from S1.6 still counts |
-| S2.3 | Independent ChatGPT review, and fixes for what it finds ([triage](../reviews/s2-2026-12-23/triage.md), [#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)) | 1 | 🔵 its re-check of the one fix is left | Juan pastes one prompt, Claude fixes |
-| S2.4 | GitHub release and final version online | 7 | ⏳ | Claude, red: Juan approves |
+| S2.3 | Independent ChatGPT review, and fixes for what it finds ([triage](../reviews/s2-2026-12-23/triage.md), [#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)) | 1 | ✅ verified ([#27](https://github.com/jpgquant/bolts-and-glitches/pull/27), [re-check](../reviews/s2-2026-12-23/recheck-1.md)) | Juan pastes one prompt, Claude fixes |
+| S2.4 | GitHub release and final version online ([#22](https://github.com/jpgquant/bolts-and-glitches/issues/22)) | 1 | 🔵 tested, waits for Juan's yes | Claude, red: Juan approves |
 | S2.5 | One full game on each device, then close the acceptance issue | 7 | ⏳ | Juan, about 10 minutes |
 
 ## Later, not in this release
