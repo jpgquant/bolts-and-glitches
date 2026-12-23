@@ -14,6 +14,7 @@ Set by Claude on 23 Dec 2026 with Juan's yes. Changing one is red.
 
 - **Actions policy** `board and merge-gate events` (Settings, Actions, Policies). GitHub blocks the `pull_request_target` trigger in public repositories. This policy allows it for `board.yml` and `merge-gate.yml` only, which never run a pull request's code. Without it both fail to start on every pull request. If either file gets a new trigger, add it to the policy too.
 - **Collaborators only** may open issues and pull requests (Settings, General, Features), so a stranger cannot start those two workflows with a pull request.
+- **Ruleset** `main is gated` (Settings, Rules, Rulesets; on since 23 Dec 2026). GitHub refuses a merge to `main` unless `checks` and `merge-gate` are green and the branch is up to date. Nobody can bypass it, and `main` cannot be deleted or force-pushed. If the gate itself breaks, set the ruleset to Disabled, merge the fix, and set it back to Active.
 - **Pages** publishes from GitHub Actions, at `bolts.jpgaifactory.com`.
 
 ## Taking it over
