@@ -47,6 +47,18 @@ const words = (page: Page, id: string): Promise<string | null> => page.locator(i
 const drawing = (page: Page): Promise<string> =>
   page.evaluate(() => document.querySelector<HTMLCanvasElement>("#maze")!.toDataURL());
 
+/** How much of a tile, from 0 to 1, has this colour on the screen. */
+const share = (page: Page, colour: string, [col, row]: readonly [number, number]): Promise<number> =>
+  page.evaluate(([colour, col, row]) => {
+    const canvas = document.querySelector<HTMLCanvasElement>("#maze")!;
+    const size = canvas.width / 17;
+    const { data } = canvas.getContext("2d")!.getImageData(col * size, row * size, size, size);
+    const wanted = [1, 3, 5].map((at) => parseInt(colour.slice(at, at + 2), 16));
+    let same = 0;
+    for (let at = 0; at < data.length; at += 4) if (wanted.every((part, i) => Math.abs(part - data[at + i]!) < 8)) same++;
+    return same / (size * size);
+  }, [colour, col, row] as const);
+
 /** Lets the page run for this long on its own clock. */
 const wait = (page: Page, ms: number): Promise<void> => page.clock.runFor(ms);
 
@@ -179,6 +191,37 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await steer("up");
         await wait(page, 1500);
         assert.equal(await words(page, "#score"), "110", "after up");
+      }));
+
+    test(`${name}, ${size}: the maze, the robot, the bolts, a battery and the glitches are really drawn`, () =>
+      open(engine, name, size, async ({ page, steer }) => {
+        const [wall, floor, robot, bolt, battery] = ["#34414f", "#12161c", "#4fd8eb", "#d9b25f", "#58d68d"] as const;
+        const [start, below, end] = [[9, 17], [9, 18], [9, 19]] as const;
+        const seen = async (what: string, colour: string, tile: readonly [number, number], least: number): Promise<void> =>
+          assert.ok(await share(page, colour, tile) > least, `no ${what} at ${tile}`);
+        await page.locator("#go").click();
+        await wait(page, 100);
+        await seen("wall", wall, [9, 16], 0.3);
+        await seen("robot", robot, start, 0.15);
+        await seen("bolt", bolt, below, 0.03);
+        await seen("bolt", bolt, end, 0.03);
+        await seen("battery", battery, [13, 11], 0.02);
+        // Still switched off: the tracker, blocker, guard and drifter are grey outlines where they start.
+        for (const tile of [[1, 1], [15, 1], [1, 21], [15, 17]] as const) await seen("glitch", "#66727f", tile, 0.03);
+
+        await steer("down");
+        await wait(page, 500);
+        await seen("robot", robot, end, 0.15);
+        for (const tile of [start, below]) {
+          assert.equal(await share(page, robot, tile), 0, `the robot is still at ${tile}`);
+          await seen("bare floor", floor, tile, 0.95);
+        }
+        // The tracker is the first to switch on, a second after the start, and leaves its place in its own colour.
+        await wait(page, 800);
+        assert.equal(await share(page, "#66727f", [1, 1]), 0, "the tracker is still switched off");
+        const corridor = [[1, 1], [2, 1], [3, 1], [1, 2], [1, 3]] as const;
+        const red = await Promise.all(corridor.map((tile) => share(page, "#ff5a52", tile)));
+        assert.ok(Math.max(...red) > 0.05, "no tracker near its start");
       }));
 
     test(`${name}, ${size}: the game pauses itself when the player leaves the page`, () =>
