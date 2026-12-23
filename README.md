@@ -1,6 +1,6 @@
 # Bolts & Glitches
 
-A small robot collects bolts in a factory maze while four glitches chase it. A browser game for iPhone and Mac, with nothing to install and no sign-in. It is being built: it can be played from a clone of this repository, and no version is online yet. Vision: [docs/ProjectVision.md](docs/ProjectVision.md). Roadmap: [docs/Roadmap.md](docs/Roadmap.md).
+A small robot collects bolts in a factory maze while four glitches chase it. A browser game for iPhone and Mac, with nothing to install and no sign-in. It is being built: it can be played from a clone of this repository, and `/test` on the address below is kept for test versions. No release is online yet. Vision: [docs/ProjectVision.md](docs/ProjectVision.md). Roadmap: [docs/Roadmap.md](docs/Roadmap.md).
 
 It will open at `bolts.jpgaifactory.com`. The game stores the best score and the mute setting on your own device and sends nothing anywhere.
 

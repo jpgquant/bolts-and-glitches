@@ -46,7 +46,7 @@ Done when: Juan has played a test version on his iPhone and his Mac, and accepts
 | S1.2 | Four glitches, the battery, faster levels, and the 1,000-game computer test | 2 | ✅ verified ([#13](https://github.com/jpgquant/bolts-and-glitches/pull/13)) | Claude |
 | S1.3 | The screen: drawing, swipe and arrow keys, pause | 3 | ✅ verified ([#14](https://github.com/jpgquant/bolts-and-glitches/pull/14)) | Claude |
 | S1.4 | Sounds, mute and saved best score | 4 | ✅ verified ([#15](https://github.com/jpgquant/bolts-and-glitches/pull/15)) | Claude |
-| S1.5 | Put a test version online at `/test` | 4 | ⏭️ | Claude, red: Juan approves |
+| S1.5 | Put a test version online at `/test` | 4 | 🔵 | Claude, red: Juan approves |
 | S1.6 | Play the test version and accept S1 | 4 | ⏳ | Juan, about 10 minutes |
 
 ### S2 Release ⏳

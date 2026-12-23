@@ -16,8 +16,9 @@ type Way = "up" | "right" | "down" | "left";
 type View = { page: Page; steer: (way: Way) => Promise<void>; picture: (name: string) => Promise<void> };
 
 let site: Awaited<ReturnType<typeof serve>>;
-before(async () => { site = await serve(); });
-after(() => site.close());
+let release: typeof site;
+before(async () => { [site, release] = [await serve(), await serve("/")]; });
+after(() => { site.close(); release.close(); });
 
 const press = (page: Page) => (way: Way): Promise<void> =>
   page.keyboard.press(`Arrow${way[0]!.toUpperCase()}${way.slice(1)}`);
@@ -53,6 +54,7 @@ const wait = (page: Page, ms: number): Promise<void> => page.clock.runFor(ms);
 async function open(
   engine: typeof chromium, name: string, size: keyof typeof VIEWS,
   play: (view: View) => Promise<void>, change?: (page: Page) => Promise<unknown>,
+  { url } = site,
 ): Promise<void> {
   const browser = await engine.launch();
   try {
@@ -63,11 +65,11 @@ async function open(
     page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
     page.on("requestfailed", (request) => errors.push(`failed: ${request.url()}`));
     page.on("response", (response) => { if (response.status() >= 400) errors.push(`${response.status()}: ${response.url()}`); });
-    page.on("request", (request) => { if (!request.url().startsWith(site.url)) elsewhere.push(request.url()); });
+    page.on("request", (request) => { if (!request.url().startsWith(url)) elsewhere.push(request.url()); });
     await page.clock.install({ time: 0 });
     await page.addInitScript(() => { Math.random = () => 0.5; });
     await change?.(page);
-    await page.goto(site.url, { waitUntil: "networkidle" });
+    await page.goto(url, { waitUntil: "networkidle" });
     await page.clock.pauseAt(60_000);
     const picture = async (shot: string): Promise<void> => {
       if (!PICTURES) return;
@@ -127,7 +129,7 @@ async function speakerRuns(page: Page): Promise<void> {
 async function fits(page: Page): Promise<void> {
   const outside = await page.evaluate(() => {
     const { scrollWidth, scrollHeight } = document.documentElement;
-    const shown = [...document.querySelectorAll("header, #maze, #panel, #go, #mute, #pause")]
+    const shown = [...document.querySelectorAll("header, #maze, #panel, #go, #mute, #pause, #speed")]
       .map((element) => ({ id: element.id || element.tagName, box: element.getBoundingClientRect() }))
       .filter(({ box }) => box.width > 0);
     const out = shown.filter(({ box }) =>
@@ -304,6 +306,35 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         assert.equal(await pressed(), "false");
       }, listenIn));
   }
+
+  for (const size of ["desktop", "iPhone", "iPhone on its side"] as const) {
+    test(`${name}, ${size}: the test version shows its speed after ten seconds of play, beside the maze`, () =>
+      open(engine, name, size, async ({ page, picture }) => {
+        const speed = (): Promise<string | null> => words(page, "#speed");
+        await wait(page, 15_000);
+        assert.equal(await speed(), "Measuring speed", "the start screen is not play");
+        await page.locator("#go").click();
+        await wait(page, 6000);
+        await page.locator("#pause").click();
+        await wait(page, 15_000);
+        assert.equal(await speed(), "Measuring speed", "a pause is not play");
+        await page.locator("#go").click();
+        await wait(page, 5000);
+        // The page's clock, moved by hand, gives a frame every 16 milliseconds.
+        assert.equal(await speed(), "62 frames a second");
+        await fits(page);
+        const [maze, box] = [await page.locator("#maze").boundingBox(), await page.locator("#speed").boundingBox()];
+        assert.ok(maze && box && (box.y >= maze.y + maze.height || box.x + box.width <= maze.x), "it covers the maze");
+        await picture("11-speed");
+      }));
+  }
+
+  test(`${name}: the release shows no speed`, () =>
+    open(engine, name, "iPhone", async ({ page }) => {
+      await page.locator("#go").click();
+      await wait(page, 11_000);
+      assert.ok(await page.locator("#speed").isHidden());
+    }, undefined, release));
 
   for (const [what, refuse] of Object.entries({
     "will not hand over its storage": () => {
