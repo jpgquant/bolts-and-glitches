@@ -8,7 +8,7 @@ On track: setup is done and the 7 days started on 23 December 2026.
 
 ## Phase
 
-S1, a game Juan can play ([#4](https://github.com/jpgquant/bolts-and-glitches/issues/4)). The rules for the maze, robot, bolts, lives and score are built and tested; there is no screen yet.
+S1, a game Juan can play ([#4](https://github.com/jpgquant/bolts-and-glitches/issues/4)). The rules for the maze, robot, bolts, lives and score are built and tested; there is no screen yet. S1.2, the glitches and the battery, is being built.
 
 ## Priorities
 
