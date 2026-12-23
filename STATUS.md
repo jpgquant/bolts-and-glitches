@@ -39,4 +39,4 @@ None.
 
 ## Next action
 
-Claude builds S1.4 in a new thread. Juan gave the go for it on 23 December; going online (S1.5) still needs his yes.
+Claude is building S1.4 in an open pull request. Juan gave the go for it on 23 December; going online (S1.5) still needs his yes.
