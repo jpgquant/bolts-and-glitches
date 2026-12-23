@@ -8,11 +8,11 @@ On track: S2, the release, started on 23 December 2026, the first of the 7 days,
 
 ## Phase
 
-S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)). S2.1, tuning, is done and changed nothing in the game: Juan found the difficulty about right. S2.2, the checks, is next. The test version is online at [bolts.jpgaifactory.com/test](https://bolts.jpgaifactory.com/test); no release is online.
+S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)). S2.1, tuning, is done and changed nothing in the game: Juan found the difficulty about right. S2.2, the checks, is done: everything passed in both browser types ([list](docs/ReleaseChecks.md)). S2.3, the ChatGPT review, is next. The test version is online at [bolts.jpgaifactory.com/test](https://bolts.jpgaifactory.com/test); no release is online.
 
 ## Priorities
 
-- S2, the release: checks, one outside review, then the final version online ([roadmap](docs/Roadmap.md)).
+- S2, the release: one outside review, then the final version online ([roadmap](docs/Roadmap.md)).
 
 ## Milestones
 
@@ -24,6 +24,7 @@ S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)
 - 23 Dec: S1.5 done, the test version is online with its frame rate ([#16](https://github.com/jpgquant/bolts-and-glitches/pull/16), [#9](https://github.com/jpgquant/bolts-and-glitches/issues/9)).
 - 23 Dec: S1.6 done, Juan played it on his iPhone and Mac and accepted S1, three days ahead of plan ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)).
 - 23 Dec: S2.1 done, speed and difficulty stay as Juan played them ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)).
+- 23 Dec: S2.2 done, 7 of the 10 success lines are shown; the other 3 need Juan's devices ([list](docs/ReleaseChecks.md), [#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)).
 - S2 release: 30 December at the latest.
 
 ## Blockers
@@ -37,8 +38,9 @@ None.
 
 ## Decisions needing Juan
 
+- No decision, but a two-minute look from 24 December: is the best score still there on the iPhone and the Mac, and does the game open in both Safari and Chrome on the Mac?
 - Yes to each later version put online (red). The yes of 23 December covered one test version, now used.
 
 ## Next action
 
-Claude runs S2.2, the checks in both browser types ([#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)), in a new thread.
+Claude prepares S2.3, the ChatGPT review ([#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)), in a new thread; Juan pastes one prompt.
