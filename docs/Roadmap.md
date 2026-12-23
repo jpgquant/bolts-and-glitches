@@ -14,12 +14,12 @@ Steps `S1.1`, one level only; numbers fixed once started. Status: ✅ done · �
 
 ```mermaid
 flowchart LR
-    S0("<b>Setup</b><br/>✅ done · 23 Dec") --> S1("<b>S1 A game Juan can play</b><br/>✅ done · 23 Dec") --> S2("<b>S2 Release</b><br/>⏭️ next · 27 to 30 Dec<br/>ChatGPT gate review")
+    S0("<b>Setup</b><br/>✅ done · 23 Dec") --> S1("<b>S1 A game Juan can play</b><br/>✅ done · 23 Dec") --> S2("<b>S2 Release</b><br/>🔵 now · 23 to 30 Dec<br/>ChatGPT gate review")
     class S0 done
     class S1 done
-    class S2 planned
+    class S2 core
     classDef done fill:#EEF6EE,stroke:#3E8E41,stroke-width:2px,color:#1F2328
-    classDef planned fill:#FBF3EC,stroke:#D9822B,stroke-width:2px,stroke-dasharray:6 4,color:#1F2328
+    classDef core fill:#E8EDFC,stroke:#2F5BD8,stroke-width:2px,color:#1F2328
 ```
 
 *Drawn from the roadmap Juan approved on 23 Dec 2026.*
@@ -27,7 +27,7 @@ flowchart LR
 | Stage | Name | Status | Days | Tier | Issue |
 |---|---|---|---|---|---|
 | S1 | A game Juan can play | ✅ verified | 1 | green, going online red | [#4](https://github.com/jpgquant/bolts-and-glitches/issues/4), steps #5 to #10 |
-| S2 | Release | ⏭️ next, waits for Juan's go | 5 to 7 | red (release) | none yet |
+| S2 | Release | 🔵 now | 1 to 7 | red (release) | [#18](https://github.com/jpgquant/bolts-and-glitches/issues/18), steps #19 to #22 |
 
 **Clock:** started on 23 Dec 2026 (Auckland), when the S1 issue opened. The release is due by 30 Dec 2026. Days away count.
 
@@ -48,14 +48,14 @@ Done when: Juan has played a test version on his iPhone and his Mac, and accepts
 | S1.5 | Put a test version online at `/test` | 4 | ✅ verified ([#16](https://github.com/jpgquant/bolts-and-glitches/pull/16), [#9](https://github.com/jpgquant/bolts-and-glitches/issues/9)) | Claude, red: Juan approves |
 | S1.6 | Play the test version and accept S1 | 4 | ✅ verified ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)) | Juan, about 10 minutes |
 
-### S2 Release ⏭️
+### S2 Release 🔵
 
 Done when: every success line in the [vision](ProjectVision.md) is true and Juan has closed the acceptance issue.
 
 | Step | What | Day | Status | Who |
 |---|---|---|---|---|
-| S2.1 | Tune speed and difficulty from Juan's test | 5 | ⏳ | Claude |
-| S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 5 | ⏳ | Claude, Juan opens the page |
+| S2.1 | Tune speed and difficulty from Juan's test: he found it about right, so nothing changed | 1 | ✅ verified ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)) | Claude |
+| S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 5 | ⏭️ | Claude, Juan opens the page |
 | S2.3 | Independent ChatGPT review, and fixes for what it finds (`skills/stage-review.md`) | 6 | ⏳ | Juan pastes one prompt, Claude fixes |
 | S2.4 | GitHub release and final version online | 7 | ⏳ | Claude, red: Juan approves |
 | S2.5 | One full game on each device, then close the acceptance issue | 7 | ⏳ | Juan, about 10 minutes |
