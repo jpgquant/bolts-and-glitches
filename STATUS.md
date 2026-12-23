@@ -4,7 +4,7 @@ Updated 2026-12-23 by the builder. Every stage in order: [docs/Roadmap.md](docs/
 
 ## Overall status
 
-On track: the repository is being set up; the 7 days have not started.
+On track: the repository is public and its address is set; the 7 days have not started.
 
 ## Phase
 
@@ -12,7 +12,7 @@ Setup, before S1. The game itself is not started.
 
 ## Priorities
 
-- Finish setup: public repository, address, board key, Claude project.
+- Finish setup: the game's own Claude project, and HTTPS for the address.
 - Then S1, a game Juan can play.
 
 ## Milestones
@@ -28,7 +28,7 @@ None.
 
 - The cloud is not an iPhone: swipe feel and speed are proven only when Juan plays the test version.
 - The 7 days probably include New Year, and days away count.
-- HTTPS for the new address can take up to 24 hours after its record is added.
+- HTTPS for the new address can take until 24 December.
 
 ## Decisions needing Juan
 
@@ -36,4 +36,4 @@ None.
 
 ## Next action
 
-Juan finishes his setup steps in the factory project; Claude then opens the S1 issue, which starts the 7 days.
+Juan creates the game's Claude project; Claude then opens the S1 issue, which starts the 7 days.
