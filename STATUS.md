@@ -8,11 +8,11 @@ On track: S2, the release, started on 23 December 2026, the first of the 7 days,
 
 ## Phase
 
-S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)). S2.1, tuning, is done and changed nothing in the game: Juan found the difficulty about right. S2.2, the checks, is done: everything passed in both browser types ([list](docs/ReleaseChecks.md)). S2.3, the ChatGPT review, is next. The test version is online at [bolts.jpgaifactory.com/test](https://bolts.jpgaifactory.com/test); no release is online.
+S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)). S2.1, tuning, is done and changed nothing in the game: Juan found the difficulty about right. S2.2, the checks, is done: everything passed in both browser types ([list](docs/ReleaseChecks.md)). S2.3, the ChatGPT review, found nothing serious and changes nothing in the game ([triage](reviews/s2-2026-12-23/triage.md)); its re-check of the one added check is left. The test version is online at [bolts.jpgaifactory.com/test](https://bolts.jpgaifactory.com/test); no release is online.
 
 ## Priorities
 
-- S2, the release: one outside review, then the final version online ([roadmap](docs/Roadmap.md)).
+- S2, the release: finish the outside review, then the final version online ([roadmap](docs/Roadmap.md)).
 
 ## Milestones
 
@@ -25,7 +25,8 @@ S2, the release ([#18](https://github.com/jpgquant/bolts-and-glitches/issues/18)
 - 23 Dec: S1.6 done, Juan played it on his iPhone and Mac and accepted S1, three days ahead of plan ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)).
 - 23 Dec: S2.1 done, speed and difficulty stay as Juan played them ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)).
 - 23 Dec: S2.2 done, 7 of the 10 success lines are shown; the other 3 need Juan's devices ([list](docs/ReleaseChecks.md), [#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)).
-- S2 release: 30 December at the latest.
+- 23 Dec: S2.3 review sorted: 18 points, none serious; one missing check added, release steps written into S2.4, four small faults kept for later ([#26](https://github.com/jpgquant/bolts-and-glitches/issues/26)).
+- S2 release: 30 December at the latest; aim for the 29th.
 
 ## Blockers
 
@@ -43,4 +44,4 @@ None.
 
 ## Next action
 
-Claude prepares S2.3, the ChatGPT review ([#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)), in a new thread; Juan pastes one prompt.
+Juan pastes one prompt so that ChatGPT re-checks the fix ([#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)). Then S2.4, the release ([#22](https://github.com/jpgquant/bolts-and-glitches/issues/22)), in a new thread, on his yes.
