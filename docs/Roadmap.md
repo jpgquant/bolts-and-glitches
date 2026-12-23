@@ -55,8 +55,8 @@ Done when: every success line in the [vision](ProjectVision.md) is true and Juan
 | Step | What | Day | Status | Who |
 |---|---|---|---|---|
 | S2.1 | Tune speed and difficulty from Juan's test: he found it about right, so nothing changed | 1 | ✅ verified ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)) | Claude |
-| S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 5 | ⏭️ | Claude, Juan opens the page |
-| S2.3 | Independent ChatGPT review, and fixes for what it finds (`skills/stage-review.md`) | 6 | ⏳ | Juan pastes one prompt, Claude fixes |
+| S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 1 | ✅ verified ([list](ReleaseChecks.md), [#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)) | Claude; Juan's speed answer from S1.6 still counts |
+| S2.3 | Independent ChatGPT review, and fixes for what it finds (`skills/stage-review.md`) | 6 | ⏭️ | Juan pastes one prompt, Claude fixes |
 | S2.4 | GitHub release and final version online | 7 | ⏳ | Claude, red: Juan approves |
 | S2.5 | One full game on each device, then close the acceptance issue | 7 | ⏳ | Juan, about 10 minutes |
 
