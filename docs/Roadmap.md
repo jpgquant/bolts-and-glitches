@@ -14,12 +14,11 @@ Steps `S1.1`, one level only; numbers fixed once started. Status: ✅ done · �
 
 ```mermaid
 flowchart LR
-    S0("<b>Setup</b><br/>✅ done · 23 Dec") --> S1("<b>S1 A game Juan can play</b><br/>🔵 now · 23 to 26 Dec") --> S2("<b>S2 Release</b><br/>⏳ later · 27 to 30 Dec<br/>ChatGPT gate review")
+    S0("<b>Setup</b><br/>✅ done · 23 Dec") --> S1("<b>S1 A game Juan can play</b><br/>✅ done · 23 Dec") --> S2("<b>S2 Release</b><br/>⏭️ next · 27 to 30 Dec<br/>ChatGPT gate review")
     class S0 done
-    class S1 core
+    class S1 done
     class S2 planned
     classDef done fill:#EEF6EE,stroke:#3E8E41,stroke-width:2px,color:#1F2328
-    classDef core fill:#E8EDFC,stroke:#2F5BD8,stroke-width:2px,color:#1F2328
     classDef planned fill:#FBF3EC,stroke:#D9822B,stroke-width:2px,stroke-dasharray:6 4,color:#1F2328
 ```
 
@@ -27,8 +26,8 @@ flowchart LR
 
 | Stage | Name | Status | Days | Tier | Issue |
 |---|---|---|---|---|---|
-| S1 | A game Juan can play | 🔵 now | 1 to 4 | green, going online red | [#4](https://github.com/jpgquant/bolts-and-glitches/issues/4), steps #5 to #10 |
-| S2 | Release | ⏳ later | 5 to 7 | red (release) | none yet |
+| S1 | A game Juan can play | ✅ verified | 1 | green, going online red | [#4](https://github.com/jpgquant/bolts-and-glitches/issues/4), steps #5 to #10 |
+| S2 | Release | ⏭️ next, waits for Juan's go | 5 to 7 | red (release) | none yet |
 
 **Clock:** started on 23 Dec 2026 (Auckland), when the S1 issue opened. The release is due by 30 Dec 2026. Days away count.
 
@@ -36,9 +35,9 @@ flowchart LR
 
 ## Stage by stage
 
-### S1 A game Juan can play 🔵
+### S1 A game Juan can play ✅
 
-Done when: Juan has played a test version on his iPhone and his Mac, and accepts it on a card.
+Done when: Juan has played a test version on his iPhone and his Mac, and accepts it on a card. Accepted on 23 Dec 2026 ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)).
 
 | Step | What | Day | Status | Who |
 |---|---|---|---|---|
@@ -46,10 +45,10 @@ Done when: Juan has played a test version on his iPhone and his Mac, and accepts
 | S1.2 | Four glitches, the battery, faster levels, and the 1,000-game computer test | 2 | ✅ verified ([#13](https://github.com/jpgquant/bolts-and-glitches/pull/13)) | Claude |
 | S1.3 | The screen: drawing, swipe and arrow keys, pause | 3 | ✅ verified ([#14](https://github.com/jpgquant/bolts-and-glitches/pull/14)) | Claude |
 | S1.4 | Sounds, mute and saved best score | 4 | ✅ verified ([#15](https://github.com/jpgquant/bolts-and-glitches/pull/15)) | Claude |
-| S1.5 | Put a test version online at `/test` | 4 | 🔵 | Claude, red: Juan approves |
-| S1.6 | Play the test version and accept S1 | 4 | ⏳ | Juan, about 10 minutes |
+| S1.5 | Put a test version online at `/test` | 4 | ✅ verified ([#16](https://github.com/jpgquant/bolts-and-glitches/pull/16), [#9](https://github.com/jpgquant/bolts-and-glitches/issues/9)) | Claude, red: Juan approves |
+| S1.6 | Play the test version and accept S1 | 4 | ✅ verified ([#10](https://github.com/jpgquant/bolts-and-glitches/issues/10)) | Juan, about 10 minutes |
 
-### S2 Release ⏳
+### S2 Release ⏭️
 
 Done when: every success line in the [vision](ProjectVision.md) is true and Juan has closed the acceptance issue.
 
