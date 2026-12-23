@@ -25,7 +25,7 @@ WebKit is not Safari itself, and the cloud is not an iPhone. "Juan" below means 
 | 4 | A catch costs one life; after three, the score and a new game | ✅ | Browser checks, "three lost lives end the game"; `game.test.ts`, "costs one life" | None |
 | 5 | After a battery the robot catches glitches for points, for a few seconds | ✅ | `game.test.ts`, "during a battery" and "runs for its full time"; 1,317 catches in the 1,000 games | None |
 | 6 | Pause and mute work; the game pauses itself when the player leaves | ✅ | Browser checks, "pause and go on", "pauses itself" and "mute silences the game"; Juan: mute fine | None |
-| 7 | The best score is still there the next day on the same device | 🟡 | Browser checks, "still there after a reload"; Juan: best score fine on the day | Not checked: Juan's look a day later. He chose on 23 Dec to finish without it ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)) |
+| 7 | The best score is still there the next day on the same device | 🟡 | Browser checks, "still there after a reload"; Juan: best score fine on the day | Not checked: Juan's look a day later. He waived it on 23 Dec and accepted the game as it is ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)) |
 | 8 | The computer plays 1,000 full games without a crash or a stuck game | ✅ | `thousand-games.test.ts`: 1,000 games, 237 levels cleared, highest level 5 | None |
 | 9 | 50 frames a second or more on Juan's iPhone, Low Power Mode off | ✅ | Juan: 50 or more; still valid because the game is unchanged | None, unless the game changes |
 | 10 | One full game on each device, start to game over | ✅ | Juan played the released version on both devices on 23 Dec ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)) | None |
