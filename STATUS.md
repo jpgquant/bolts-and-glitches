@@ -4,21 +4,22 @@ Updated 2026-12-23 by the builder. Every stage in order: [docs/Roadmap.md](docs/
 
 ## Overall status
 
-On track: the repository is public and its address is set; the 7 days have not started.
+On track: setup is done and the 7 days started on 23 December 2026.
 
 ## Phase
 
-Setup, before S1. The game itself is not started.
+S1, a game Juan can play ([#4](https://github.com/jpgquant/bolts-and-glitches/issues/4)). No game code yet.
 
 ## Priorities
 
-- Finish setup: the game's own Claude project, and HTTPS for the address.
-- Then S1, a game Juan can play.
+- S1.1, the rules of the game without a screen ([#5](https://github.com/jpgquant/bolts-and-glitches/issues/5)).
+- Then S1.2, the glitches and the battery.
 
 ## Milestones
 
-- S1 test version for Juan: day 4.
-- S2 release: day 7 at the latest, counted from the S1 issue.
+- 23 Dec: setup done; a holding page is online at [bolts.jpgaifactory.com](https://bolts.jpgaifactory.com).
+- S1 test version for Juan: 26 December.
+- S2 release: 30 December at the latest.
 
 ## Blockers
 
@@ -27,8 +28,7 @@ None.
 ## Risks
 
 - The cloud is not an iPhone: swipe feel and speed are proven only when Juan plays the test version.
-- The 7 days probably include New Year, and days away count.
-- HTTPS for the new address can take until 24 December.
+- The 7 days fall in the holidays, and days away count. Juan is needed for about an hour between 26 and 30 December.
 
 ## Decisions needing Juan
 
@@ -36,4 +36,4 @@ None.
 
 ## Next action
 
-Juan creates the game's Claude project; Claude then opens the S1 issue, which starts the 7 days.
+Claude builds S1.1 in a new thread of the Bolts & Glitches project.
