@@ -27,9 +27,9 @@ flowchart LR
 | Stage | Name | Status | Days | Tier | Issue |
 |---|---|---|---|---|---|
 | S1 | A game Juan can play | ✅ verified | 1 | green, going online red | [#4](https://github.com/jpgquant/bolts-and-glitches/issues/4), steps #5 to #10 |
-| S2 | Release | 🔵 now | 1 to 7 | red (release) | [#18](https://github.com/jpgquant/bolts-and-glitches/issues/18), steps #19 to #22 |
+| S2 | Release | 🔵 now | 1 to 7 | red (release) | [#18](https://github.com/jpgquant/bolts-and-glitches/issues/18), steps #19 to #22 and #31 |
 
-**Clock:** started on 23 Dec 2026 (Auckland), when the S1 issue opened. The release is due by 30 Dec 2026. Days away count.
+**Clock:** started on 23 Dec 2026 (Auckland), when the S1 issue opened. The release was due by 30 Dec 2026 and went out on 23 Dec 2026. Days away count.
 
 **Gate reviews (D-010):** one ChatGPT review, in S2. The S1 review is waived because S1 handles no money, files or personal data (Juan, 23 Dec 2026).
 
@@ -57,8 +57,8 @@ Done when: every success line in the [vision](ProjectVision.md) is true and Juan
 | S2.1 | Tune speed and difficulty from Juan's test: he found it about right, so nothing changed | 1 | ✅ verified ([#23](https://github.com/jpgquant/bolts-and-glitches/pull/23)) | Claude |
 | S2.2 | Automatic checks in both browser types, plus the speed check on Juan's iPhone | 1 | ✅ verified ([list](ReleaseChecks.md), [#20](https://github.com/jpgquant/bolts-and-glitches/issues/20)) | Claude; Juan's speed answer from S1.6 still counts |
 | S2.3 | Independent ChatGPT review, and fixes for what it finds ([triage](../reviews/s2-2026-12-23/triage.md), [#21](https://github.com/jpgquant/bolts-and-glitches/issues/21)) | 1 | ✅ verified ([#27](https://github.com/jpgquant/bolts-and-glitches/pull/27), [re-check](../reviews/s2-2026-12-23/recheck-1.md)) | Juan pastes one prompt, Claude fixes |
-| S2.4 | GitHub release and final version online ([#22](https://github.com/jpgquant/bolts-and-glitches/issues/22)) | 1 | 🔵 tested, waits for Juan's yes | Claude, red: Juan approves |
-| S2.5 | One full game on each device, then close the acceptance issue | 7 | ⏳ | Juan, about 10 minutes |
+| S2.4 | GitHub release and final version online ([#22](https://github.com/jpgquant/bolts-and-glitches/issues/22)) | 1 | ✅ verified ([`v1.0.0`](https://github.com/jpgquant/bolts-and-glitches/releases/tag/v1.0.0), [#29](https://github.com/jpgquant/bolts-and-glitches/pull/29)) | Claude, red: Juan approves |
+| S2.5 | One full game on each device, then close the acceptance issue ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)) | 2 to 7 | 🔵 now | Juan, about 10 minutes |
 
 ## Later, not in this release
 

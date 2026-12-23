@@ -1,6 +1,6 @@
 # Release checks (S2.2)
 
-Every success line of the [vision](ProjectVision.md) with its evidence, for the release and Juan's acceptance issue. Checked on 23 Dec 2026 (Auckland) on commit `65de54e`, and again in S2.3 after one check was added. The [ChatGPT review](../reviews/s2-2026-12-23/triage.md) changed nothing in the game. S2.4 runs everything once more on the release commit.
+Every success line of the [vision](ProjectVision.md) with its evidence, for the release and Juan's acceptance issue. Checked on 23 Dec 2026 (Auckland) on commit `65de54e`, and again in S2.3 after one check was added. The [ChatGPT review](../reviews/s2-2026-12-23/triage.md) changed nothing in the game. S2.4 ran everything once more on the release commit `8c023da` with the same results, and every file online equals its build ([#29](https://github.com/jpgquant/bolts-and-glitches/pull/29)).
 
 ## The runs
 
@@ -28,4 +28,4 @@ WebKit is not Safari itself, and the cloud is not an iPhone. "Juan" below means 
 | 7 | The best score is still there the next day on the same device | 🟡 | Browser checks, "still there after a reload"; Juan: best score fine on the day | Juan sees it again a day later, on the iPhone and the Mac |
 | 8 | The computer plays 1,000 full games without a crash or a stuck game | ✅ | `thousand-games.test.ts`: 1,000 games, 237 levels cleared, highest level 5 | None |
 | 9 | 50 frames a second or more on Juan's iPhone, Low Power Mode off | ✅ | Juan: 50 or more; still valid because the game is unchanged | None, unless the game changes |
-| 10 | One full game on each device, start to game over | 🟡 | Juan played the test version on both devices | The released version, in S2.5 |
+| 10 | One full game on each device, start to game over | 🟡 | Juan played the test version on both devices | The released version, in S2.5 ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)) |
