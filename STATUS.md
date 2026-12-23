@@ -4,7 +4,7 @@ Updated 2026-12-23 by the builder. Every stage in order: [docs/Roadmap.md](docs/
 
 ## Overall status
 
-Done: the game is released and the project is closed. `v1.0.0` went online on 23 December 2026, the first of the 7 days. Juan closed the acceptance issue the same day with one line not checked, the best score a day later ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)).
+Done: the game is released and the project is closed. `v1.0.0` went online on 23 December 2026, the first of the 7 days. Juan accepted it as it is the same day and waived one check, the best score a day later ([#31](https://github.com/jpgquant/bolts-and-glitches/issues/31)).
 
 ## Phase
 
@@ -41,7 +41,6 @@ None.
 
 ## Decisions needing Juan
 
-- Optional, any later day: if the best score is still there on the iPhone and the Mac, tick the two open boxes in [#31](https://github.com/jpgquant/bolts-and-glitches/issues/31). The acceptance is then complete.
 - Yes to each later version put online (red). The yes for `v1.0.0` is used.
 
 ## Next action
