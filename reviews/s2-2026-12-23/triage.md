@@ -2,13 +2,13 @@
 
 By Claude on 23 December 2026, at high effort. Every finding was checked at `cd2ecc2`. ChatGPT's four commits changed only their own answer files.
 
-**Result:** no high finding. One is fixed (a missing check), the release steps go into S2.4, and four small game faults wait for a later version ([#26](https://github.com/jpgquant/bolts-and-glitches/issues/26)). The game does not change, so Juan's answers from his iPhone still count and no new test version is needed.
+**Result:** no high finding. One needs a fix (a missing check), still to come in its own pull request; the release steps go into S2.4, and four small game faults wait for a later version ([#26](https://github.com/jpgquant/bolts-and-glitches/issues/26)). The game does not change, so Juan's answers from his iPhone still count and no new test version is needed.
 
 ## Findings
 
 | # | Finding | Severity | Decision | What was checked | Tier |
 |---|---|---|---|---|---|
-| 1 | The browser checks would pass on an empty picture | Medium | **Fix** | True. With `painter.draw` made to draw nothing, all 21 Chromium checks passed. A new check looks for the walls, robot, bolts, a battery and the glitches on the screen, and for the robot in its new place after a move. It fails when the walls, the robot, the bolts, the glitches or the whole picture are missing | green |
+| 1 | The browser checks would pass on an empty picture | Medium | **Fix**, open | True. With `painter.draw` made to draw nothing, all 21 Chromium checks passed. The fix is a new check that looks for the walls, robot, bolts, a battery and the glitches on the screen, and for the robot in its new place after a move. **Still open at this commit:** it comes in its own pull request, which must show the output of a normal run and of runs with the drawing broken on purpose | green |
 | 2 | A sound error stops the game | Medium | **Record**, #26 | True if the browser throws: the score stood still for the next minute. But nothing showed that a browser does: 3,000 tones each on a running, a paused and a closed speaker gave no error in Chromium or WebKit. The reviewer also says later | green |
 | 3 | A second finger's tap loses a turn | Low | **Record**, #26 | True. The proposed fix is disputed: keeping the first finger would let a resting thumb block every swipe, which works today | green |
 | 4 | "New best score!" is wrong when another tab scored higher | Low | **Record**, #26 | True. The saved score stays right | green |
