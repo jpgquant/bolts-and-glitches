@@ -1,0 +1,80 @@
+# Posts the merge-gate commit status on a PR's head commit (D-031). GitHub does not enforce it until the ruleset
+# on main exists, which needs GitHub Pro (S12.3, docs/runbooks/merge-gate.md in the factory repo).
+# Every trigger here runs this file and tools/ from main, never from a PR branch, and nothing checks out PR
+# code, so a PR cannot change the gate that judges it. No pull_request or pull_request_review trigger: those run
+# a PR's own copy of this file. The job is named judge so no check is called merge-gate.
+name: merge-gate
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+  issue_comment:
+    types: [created, edited, deleted]
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [checks, game]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number to judge again
+        required: true
+permissions: {}
+jobs:
+  judge:
+    # One queue per PR, so a verdict from older data can never land after a newer one. A comment on a plain issue
+    # and a push to main only fan out: each affected PR is judged in its own dispatched run, in that PR's queue.
+    # Set on the job, not the workflow: there a run that skips this job would cancel a verdict waiting in the queue.
+    concurrency:
+      group: merge-gate-${{ inputs.pr || github.event.pull_request.number || (github.event.issue.pull_request && github.event.issue.number) || github.event.workflow_run.pull_requests[0].number || github.run_id }}
+    # Every run bills a full minute, so skip what cannot change a verdict (S5.1). A draft always fails: only the
+    # change to draft is judged, and marking it ready judges it again. Comments matter only from Codex when they
+    # carry its review state (a review that starts again must turn a green gate red), or from Juan typing himself
+    # (his approval). His comment on a plain issue may be an amber plan approval, so the open PRs closing that issue
+    # are judged again.
+    if: >-
+      (github.event_name == 'pull_request_target' &&
+       (!github.event.pull_request.draft || github.event.action == 'converted_to_draft')) ||
+      (github.event_name == 'push') ||
+      (github.event_name == 'workflow_dispatch') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+      (github.event_name == 'issue_comment' &&
+       ((github.event.issue.pull_request && github.event.issue.state == 'open' &&
+         github.event.comment.user.login == 'chatgpt-codex-connector[bot]' &&
+         contains(github.event.comment.body, 'codex-review-state:v1')) ||
+        (github.event.comment.user.login == github.repository_owner && !github.event.comment.performed_via_github_app)))
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Judge the PR and post merge-gate, or queue a run per affected PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN: ${{ github.event.repository.default_branch }}
+          NUMBERS: ${{ inputs.pr || github.event.pull_request.number || github.event.issue.number || join(github.event.workflow_run.pull_requests.*.number, ' ') }}
+          FAN_OUT: ${{ github.event_name == 'push' && '--open' || (github.event_name == 'issue_comment' && !github.event.issue.pull_request && '--issue') || '' }}
+        run: |
+          set -euo pipefail
+          if [ -n "$FAN_OUT" ]; then
+            # Runs started with this token trigger no workflow except a dispatch, which is why it is used here.
+            python3 tools/merge_check.py "${NUMBERS:-0}" --repo "$GITHUB_REPOSITORY" "$FAN_OUT" | while read -r n; do
+              gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/merge-gate.yml/dispatches" \
+                -f ref="$MAIN" -f "inputs[pr]=$n"
+              echo "Queued a judgement of #$n"
+            done
+            exit 0
+          fi
+          for n in $NUMBERS; do
+            case "$n" in *[!0-9]*|'') echo "::error::not a PR number: $n"; exit 1 ;; esac
+            python3 tools/merge_check.py "$n" --repo "$GITHUB_REPOSITORY" --gate
+          done

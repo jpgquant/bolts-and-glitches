@@ -1,0 +1,148 @@
+# Moves this repo's issues and PRs across the Factory board (user Project 1).
+# Every trigger here runs the workflow file from main, never from a PR branch,
+# and nothing checks out PR code, so the token is only used by reviewed code.
+name: board
+on:
+  issues:
+    types: [opened, reopened, labeled, closed]
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft, closed]
+  issue_comment:
+    types: [created, edited]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Issue or PR number to place on the board
+        required: true
+      stage:
+        description: Column to put it in
+        required: true
+        type: choice
+        options: [Intake, Planning, Building, Reviewing, Waiting for Juan, Done]
+permissions: {}
+concurrency:
+  group: board-${{ github.event.issue.number || github.event.pull_request.number || inputs.number }}
+jobs:
+  move:
+    # Skip, without starting a runner, every comment except a passing review verdict.
+    # Manual runs only from main (S12.4); every other trigger already runs main's copy.
+    # A push to a draft leaves it in Building, so it starts no runner (each job bills a full minute, D-037).
+    if: >-
+      (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') &&
+      !(github.event.action == 'synchronize' && github.event.pull_request.draft) &&
+      (github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request && github.event.issue.state == 'open' &&
+       ((github.event.comment.user.login == 'chatgpt-codex-connector[bot]' &&
+         (contains(github.event.comment.body, 'find any major issues') ||
+          contains(github.event.comment.body, '"has_any_findings":false,"has_unresolved_findings":false,"status":"completed"'))) ||
+        (github.event.comment.author_association == 'OWNER' &&
+         startsWith(github.event.comment.body, 'Reviewer verdict: APPROVED')))))
+    runs-on: ubuntu-slim
+    # The built-in token reads this repo's issues and PRs; the board token only writes the board.
+    permissions:
+      issues: read
+      pull-requests: read
+    timeout-minutes: 3
+    env:
+      # Classic `project` + `repo`: GitHub needs both to add private items to a personal project (board.md#tokens).
+      # Reads go through the built-in token, so this one is used only for the board's own calls.
+      GH_TOKEN: ${{ secrets.FACTORY_BOARD_TOKEN }}
+      READ_TOKEN: ${{ github.token }}
+      OWNER: jpgquant
+      PROJECT: 1
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      ACTION: ${{ github.event.action }}
+      LABEL: ${{ github.event.label.name }}
+      ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number || inputs.number }}
+      DRAFT: ${{ github.event.pull_request.draft }}
+      MERGED: ${{ github.event.pull_request.merged }}
+      INPUT_STAGE: ${{ inputs.stage }}
+      COMMENT_BODY: ${{ github.event.comment.body }}
+    steps:
+      - name: Pick the column
+        id: stage
+        run: |
+          stage=""
+          linked=true
+          case "$EVENT/$ACTION" in
+            issues/opened|issues/reopened)
+              stage=Intake
+              case ",$ISSUE_LABELS," in *,plan,*) stage=Planning;; esac ;;
+            issues/labeled) [ "$LABEL" = plan ] && stage=Planning ;;
+            issues/closed) stage=Done ;;
+            pull_request_target/closed)
+              # An abandoned PR leaves its issue where it was; the work is not done.
+              stage=Done
+              [ "$MERGED" = true ] || linked=false ;;
+            pull_request_target/converted_to_draft) stage=Building ;;
+            pull_request_target/opened|pull_request_target/reopened|pull_request_target/synchronize|pull_request_target/ready_for_review)
+              # New commits need a fresh review, so a passed PR goes back to Reviewing.
+              if [ "$DRAFT" = true ]; then stage=Building; else stage=Reviewing; fi ;;
+            issue_comment/*)
+              # A verdict counts only for the commit it reviewed, so it must match the PR head.
+              sha=""
+              case "$COMMENT_BODY" in "Reviewer verdict: APPROVED"*) sha=any ;; esac
+              if [ -z "$sha" ]; then
+                # Codex summary comment: only its code-review part, clean and completed.
+                sha=$(printf '%s' "$COMMENT_BODY" | grep -Eo '"code_review":(\{|&#123;)"commit_sha":"[0-9a-f]+","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"' \
+                  | grep -Eo '[0-9a-f]{7,}' | head -n1 || true)
+              fi
+              if [ -z "$sha" ] && printf '%s' "$COMMENT_BODY" | grep -q 'find any major issues'; then
+                # Codex receipt comment: "**Reviewed commit:** `abc1234567`".
+                tick=$(printf '\140')
+                sha=$(printf '%s' "$COMMENT_BODY" | grep -Eo "Reviewed commit:\\*\\* ${tick}[0-9a-f]+${tick}" | grep -Eo '[0-9a-f]{7,}' | head -n1 || true)
+              fi
+              if [ "$sha" = any ]; then
+                stage="Waiting for Juan"
+              elif [ -n "$sha" ]; then
+                head=$(GH_TOKEN="$READ_TOKEN" gh api "repos/$REPO/pulls/$NUMBER" --jq .head.sha)
+                case "$head" in "$sha"*) stage="Waiting for Juan" ;; *) echo "Review was for $sha, PR head is $head" ;; esac
+              fi ;;
+            workflow_dispatch/*) stage="$INPUT_STAGE" ;;
+          esac
+          echo "stage=$stage" >> "$GITHUB_OUTPUT"
+          echo "linked=$linked" >> "$GITHUB_OUTPUT"
+          echo "Column: ${stage:-none}"
+      - name: Move the card and its linked issues
+        if: steps.stage.outputs.stage != ''
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+          LINKED: ${{ steps.stage.outputs.linked }}
+          Q_PROJECT: |
+            query($owner: String!, $number: Int!) {
+              user(login: $owner) { projectV2(number: $number) { id
+                field(name: "Status") { ... on ProjectV2SingleSelectField { id options { id name } } } } } }
+          Q_ITEM: |
+            query($owner: String!, $name: String!, $number: Int!) {
+              repository(owner: $owner, name: $name) { issueOrPullRequest(number: $number) {
+                ... on Issue { id }
+                ... on PullRequest { id closingIssuesReferences(first: 10) { nodes { id } } } } } }
+          M_ADD: |
+            mutation($project: ID!, $content: ID!) {
+              addProjectV2ItemById(input: {projectId: $project, contentId: $content}) { item { id } } }
+          M_SET: |
+            mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+              updateProjectV2ItemFieldValue(input: {projectId: $project, itemId: $item, fieldId: $field,
+                value: {singleSelectOptionId: $option}}) { projectV2Item { id } } }
+        run: |
+          set -euo pipefail
+          if [ -z "$GH_TOKEN" ]; then echo "::error::FACTORY_BOARD_TOKEN is not set"; exit 1; fi
+          gh api graphql -f owner="$OWNER" -F number="$PROJECT" -f query="$Q_PROJECT" > project.json
+          project=$(jq -r '.data.user.projectV2.id' project.json)
+          field=$(jq -r '.data.user.projectV2.field.id' project.json)
+          option=$(jq -r --arg s "$STAGE" '.data.user.projectV2.field.options[] | select(.name == $s) | .id' project.json)
+          if [ -z "$option" ]; then echo "::error::No column named '$STAGE' on the board"; exit 1; fi
+          GH_TOKEN="$READ_TOKEN" gh api graphql -f owner="${REPO%/*}" -f name="${REPO#*/}" -F number="$NUMBER" \
+            -f query="$Q_ITEM" > item.json
+          filter='.data.repository.issueOrPullRequest | .id'
+          [ "$LINKED" = true ] && filter="$filter"', (.closingIssuesReferences.nodes[]?.id)'
+          jq -r "$filter" item.json |
+          while read -r content; do
+            item=$(gh api graphql -f project="$project" -f content="$content" -f query="$M_ADD" \
+              --jq '.data.addProjectV2ItemById.item.id')
+            gh api graphql -f project="$project" -f item="$item" -f field="$field" -f option="$option" \
+              -f query="$M_SET" > /dev/null
+            echo "Moved $content to $STAGE"
+          done

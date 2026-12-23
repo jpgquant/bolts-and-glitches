@@ -1,0 +1,20 @@
+name: Request
+description: Ask for something in plain words. The builder turns it into a plan or a task.
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: What do you want?
+      description: Plain language. What should exist or work differently, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: done_when
+    attributes:
+      label: How will you know it worked?
+      description: Optional. What you will look at or try.
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Optional. Files, screenshots, links, deadlines.

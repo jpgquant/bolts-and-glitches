@@ -1,0 +1,29 @@
+# Type check, quick tests, build, and the built page in Chromium and WebKit, on every PR that changes code.
+# Reads no secrets. The container brings Node and both browsers; its version must match `playwright` in package.json.
+name: game
+on:
+  pull_request:
+    paths-ignore: ["**/*.md", "docs/**", "reviews/**"]
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "docs/**", "reviews/**"]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned tools
+        run: npm ci --ignore-scripts
+      - name: Type check and quick tests
+        run: npm test
+      - name: Build, then open the page in Chromium and WebKit
+        run: npm run browser-check

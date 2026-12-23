@@ -1,0 +1,10 @@
+# Rules, workflows and publishing need Juan's review.
+*                     @jpgquant
+/AGENTS.md            @jpgquant
+/CLAUDE.md            @jpgquant
+/docs/FactoryRules.md @jpgquant
+/docs/profile.yaml    @jpgquant
+/skills/              @jpgquant
+/.github/             @jpgquant
+/tools/               @jpgquant
+/scripts/             @jpgquant
