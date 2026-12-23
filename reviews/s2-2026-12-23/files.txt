@@ -1,0 +1,15 @@
+# Read by tools/review_bundle.py. No build output.
+bolts-and-glitches:AGENTS.md
+bolts-and-glitches:README.md
+bolts-and-glitches:STATUS.md
+bolts-and-glitches:docs/*.md
+bolts-and-glitches:package.json
+bolts-and-glitches:tsconfig.json
+bolts-and-glitches:tsconfig.build.json
+bolts-and-glitches:web/**/*
+bolts-and-glitches:web-holding/**/*
+bolts-and-glitches:src/**/*
+bolts-and-glitches:browser-checks/**/*
+bolts-and-glitches:scripts/**/*
+bolts-and-glitches:.github/workflows/*.yml
+bolts-and-glitches:skills/*.md
